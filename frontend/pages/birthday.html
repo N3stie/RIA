@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="birthday-page">
 	<main class="birthday-main">
@@ -16,6 +16,13 @@
 			<span>A day made for you</span>
 			<span>Happy birthday <span class="heart" aria-hidden="true">&hearts;</span></span>
 		</div>
+		<div class="music-dock">
+			<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+				<span class="music-label">Play music</span>
+			</button>
+			
+		</div>
+		<audio id="birthday-music" src="../../music/Happy.mp3" loop preload="metadata"></audio>
 
 		<section class="birthday-hero" aria-labelledby="birthday-title">
 			<div class="birthday-copy">
@@ -35,6 +42,23 @@
 			</div>
 		</section>
 
+		<section class="code-section" aria-labelledby="code-title">
+			<div class="code-copy">
+				<span class="eyebrow">One more little memory</span>
+				<h2 id="code-title">A date only we know.</h2>
+				<p>Enter the six-digit day you said yes to unlock one more surprise.</p>
+			</div>
+			<form class="code-form" id="memory-code-form" novalidate>
+				<label for="memory-code">Six-digit code</label>
+				<div class="code-controls">
+					<input id="memory-code" name="code" type="text" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" aria-describedby="code-hint code-feedback" required>
+					<button class="code-submit" type="submit">Unlock surprise <span aria-hidden="true">&rarr;</span></button>
+				</div>
+				<span class="code-hint" id="code-hint">Use all six digits.</span>
+				<span class="code-feedback" id="code-feedback" role="status" aria-live="polite"></span>
+			</form>
+		</section>
+
 		<section class="birthday-memories" aria-labelledby="memories-title">
 			<div class="birthday-memories-heading">
 				<div>
@@ -44,23 +68,24 @@
 			</div>
 			<div class="birthday-windows">
 				<figure class="birthday-window">
-					<img src="../img/memory-01.jpg" alt="A favorite moment together outdoors">
+					<img src="../../img/memory-01.jpg" alt="A favorite moment together outdoors">
 					<figcaption>Where it all started</figcaption>
 				</figure>
 				<figure class="birthday-window">
-					<img src="../img/memory-02.jpg" alt="A warm, sunlit moment together">
+					<img src="../../img/memory-02.jpg" alt="A warm, sunlit moment together">
 					<figcaption>The days I keep replaying</figcaption>
 				</figure>
 				<figure class="birthday-window">
-					<img src="../img/memory-03.jpg" alt="A favorite memory in golden light">
+					<img src="../../img/memory-03.jpg" alt="A favorite memory in golden light">
 					<figcaption>Anywhere is enough with you</figcaption>
 				</figure>
 				<figure class="birthday-window">
-					<img src="../img/memory-04.jpg" alt="Holding hands by a window">
+					<img src="../../img/memory-04.jpg" alt="Holding hands by a window">
 					<figcaption>And I always will</figcaption>
 				</figure>
 			</div>
 		</section>
 	</main>
+	<script src="../assets/app.js"></script>
 </body>
 </html>
